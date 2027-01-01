@@ -1,0 +1,42 @@
+{
+ "currency-tab-live": {
+  "50,252": "25x Orb of Transmutation",
+  "132,253": "7x Greater Orb of Transmutation",
+  "204,252": "14x Perfect Orb of Transmutation",
+  "50,342": "3x Orb of Augmentation",
+  "132,343": "50x Greater Orb of Augmentation",
+  "204,343": "11x Perfect Orb of Augmentation",
+  "50,432": "94x Regal Orb",
+  "132,433": "34x Greater Regal Orb",
+  "50,522": "235x Exalted Orb",
+  "132,522": "25x Greater Exalted Orb",
+  "204,522": "2x Perfect Exalted Orb",
+  "50,612": "135x Chaos Orb",
+  "132,613": "13x Greater Chaos Orb",
+  "168,882": "2x Crimson Leather",
+  "248,882": "3x Scarlet Hide"
+ },
+ "essence-tab": {
+  "208,244": "8x Greater Essence of the Body",
+  "135,567": "2x Essence of Insulation",
+  "208,568": "3x Greater Essence of Insulation",
+  "208,649": "4x Greater Essence of Ice",
+  "208,892": "6x Greater Essence of Grounding",
+  "280,325": "3x Perfect Essence of the Mind",
+  "761,811": "2x Perfect Essence of the Infinite",
+  "451,892": "1x Essence of Insanity",
+  "63,243": "1x Lesser Essence of the Body",
+  "135,324": "1x Essence of the Mind",
+  "208,325": "15x Greater Essence of the Mind",
+  "616,729": "1x Essence of Battle"
+ },
+ "regular-tab-live": {
+  "24,170": "26x Exceptional Verisium",
+  "24,240": "10x Vorana's Crest of the Scythe",
+  "24,380": "2x Expansive Alloy",
+  "94,380": "2x Mystic Alloy",
+  "94,730": "2x Olroth's Crest of the Sun",
+  "24,800": "2x Prismatic Alloy",
+  "24,870": "430x Verisium"
+ }
+}

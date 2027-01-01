@@ -1,0 +1,25 @@
+# Python 3.11+ / Windows 10 (2004+) or Windows 11
+PySide6>=6.6
+numpy>=1.26
+opencv-python>=4.9
+mss>=9.0
+dxcam>=0.0.5 ; sys_platform == "win32"
+pywin32>=306 ; sys_platform == "win32"
+winocr>=0.0.13 ; sys_platform == "win32"
+# direct WinRT projections for fast Windows OCR (usually installed together with winocr)
+winrt-runtime>=2.0 ; sys_platform == "win32"
+winrt-Windows.Media.Ocr>=2.0 ; sys_platform == "win32"
+winrt-Windows.Graphics.Imaging>=2.0 ; sys_platform == "win32"
+winrt-Windows.Globalization>=2.0 ; sys_platform == "win32"
+winrt-Windows.Storage.Streams>=2.0 ; sys_platform == "win32"
+winrt-Windows.Foundation>=2.0 ; sys_platform == "win32"
+winrt-Windows.Foundation.Collections>=2.0 ; sys_platform == "win32"
+# fallback OCR; there are no wheels for Python 3.13+, where the built-in Windows OCR (winrt) is used
+rapidocr-onnxruntime>=1.3.24 ; python_version < "3.13"
+# PP-OCR rows and the Russian client (vision/cyrillic_ocr.py): the model itself is downloaded when first needed
+onnxruntime>=1.20
+httpx>=0.27
+rapidfuzz>=3.6
+watchdog>=4.0
+# building the .exe (starts without an interpreter in PATH): python -m tools.build_exe
+pyinstaller>=6.6 ; sys_platform == "win32"

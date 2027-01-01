@@ -1,0 +1,17 @@
+.venv/
+.cache/
+.pytest_cache/
+__pycache__/
+*.pyc
+user_settings.json
+companion_data/
+build/
+dist/
+*.spec
+assets/templates/icons/
+
+# personal builds and notes
+my_build/
+
+# the licence does not allow redistribution, see README
+assets/fonts/FontinSmallCaps.ttf
