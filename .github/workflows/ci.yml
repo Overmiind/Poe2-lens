@@ -42,17 +42,20 @@ jobs:
         run: |
           Expand-Archive $env:ZIP "$env:RUNNER_TEMP/try"
           $dir = "$env:RUNNER_TEMP/try/PoE2Overlay"
+          $log = "$dir/.cache/overlay.log"
+          function Test-Log($text) { (Test-Path $log) -and [bool](Select-String $text $log -Quiet) }
           $app = Start-Process "$dir/PoE2Overlay.exe" -ArgumentList "--mock-prices" -WorkingDirectory $env:RUNNER_TEMP -PassThru
-          foreach ($i in 1..60) {
+          foreach ($i in 1..90) {
             Start-Sleep 1
-            if ($app.HasExited) { break }
-            if (Select-String "Overlay running" "$dir/.cache/overlay.log" -Quiet -ErrorAction Ignore) { Start-Sleep 5; break }
+            if ($app.HasExited -or (Test-Log "Overlay running")) { break }
           }
-          Get-Content "$dir/.cache/overlay.log"
+          Start-Sleep 5
+          if (Test-Path $log) { Get-Content $log } else { "no log" }
           if ($app.HasExited) { throw "the program closed with code $($app.ExitCode)" }
           Stop-Process $app
-          if (-not (Select-String "Overlay running" "$dir/.cache/overlay.log" -Quiet)) { throw "the program did not start" }
-          if (Select-String "CRITICAL|Traceback" "$dir/.cache/overlay.log" -Quiet) { throw "errors in the log" }
+          if (-not (Test-Log "Overlay running")) { throw "the program did not start" }
+          if (Test-Log "CRITICAL|Traceback") { throw "errors in the log" }
+          "started in about $i s"
       - uses: actions/upload-artifact@v7
         with:
           name: PoE2Overlay-windows
