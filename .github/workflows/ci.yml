@@ -2,7 +2,12 @@ name: CI
 
 on:
   push:
+    branches: [main]
+    tags: ["v*"]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   windows:
@@ -10,8 +15,8 @@ jobs:
     env:
       QT_QPA_PLATFORM: offscreen
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -25,7 +30,46 @@ jobs:
         run: python -m pytest -q tests/test_modules_ocr.py
       - name: Build exe
         run: python -m tools.build_exe
-      - uses: actions/upload-artifact@v4
+      - name: Pack
+        run: |
+          $name = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { "dev" }
+          "ZIP=PoE2Overlay-$name-windows-x64.zip" >> $env:GITHUB_ENV
+          Compress-Archive dist/PoE2Overlay "PoE2Overlay-$name-windows-x64.zip"
+      # the packed program has to start on a machine without the sources: unpack it elsewhere and read its log
+      - name: The exe starts
+        env:
+          QT_QPA_PLATFORM: windows
+        run: |
+          Expand-Archive $env:ZIP "$env:RUNNER_TEMP/try"
+          $dir = "$env:RUNNER_TEMP/try/PoE2Overlay"
+          $app = Start-Process "$dir/PoE2Overlay.exe" -ArgumentList "--mock-prices" -WorkingDirectory $env:RUNNER_TEMP -PassThru
+          foreach ($i in 1..60) {
+            Start-Sleep 1
+            if ($app.HasExited) { break }
+            if (Select-String "Overlay running" "$dir/.cache/overlay.log" -Quiet -ErrorAction Ignore) { Start-Sleep 5; break }
+          }
+          Get-Content "$dir/.cache/overlay.log"
+          if ($app.HasExited) { throw "the program closed with code $($app.ExitCode)" }
+          Stop-Process $app
+          if (-not (Select-String "Overlay running" "$dir/.cache/overlay.log" -Quiet)) { throw "the program did not start" }
+          if (Select-String "CRITICAL|Traceback" "$dir/.cache/overlay.log" -Quiet) { throw "errors in the log" }
+      - uses: actions/upload-artifact@v7
         with:
           name: PoE2Overlay-windows
-          path: dist/PoE2Overlay
+          path: ${{ env.ZIP }}
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: PoE2Overlay-windows
+      # a draft: the notes are written and the files checked before it becomes public
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" *.zip --repo "$GITHUB_REPOSITORY" --title "PoE2 Overlay $GITHUB_REF_NAME" --draft --generate-notes

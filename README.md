@@ -2,12 +2,15 @@
 
 <img src="docs/images/banner.png" alt="PoE2 Overlay: prices, crafting, trading and a campaign guide on top of Path of Exile 2" width="100%">
 
+# PoE2 Overlay: price checker, craft calculator and guide for Path of Exile 2
+
+[![Download](https://img.shields.io/github/v/release/Overmiind/Poe2-lens?label=Download&color=c8963c)](https://github.com/Overmiind/Poe2-lens/releases/latest)
 [![CI](https://github.com/Overmiind/Poe2-lens/actions/workflows/ci.yml/badge.svg)](https://github.com/Overmiind/Poe2-lens/actions/workflows/ci.yml)
 ![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-c8963c)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-c8963c)
 ![Game client: English, Russian](https://img.shields.io/badge/Game%20client-EN%20%7C%20RU-c8963c)
 
-**[Quick start](#quick-start)** · **[Features](#features)** · **[Hotkeys](#hotkeys)** · **[User guide](docs/GUIDE.md)** · **[Руководство на русском](docs/GUIDE.ru.md)**
+**[Download](https://github.com/Overmiind/Poe2-lens/releases/latest)** · **[Quick start](#quick-start)** · **[Features](#features)** · **[Hotkeys](#hotkeys)** · **[User guide](docs/GUIDE.md)** · **[Руководство на русском](docs/GUIDE.ru.md)**
 
 </div>
 
@@ -95,29 +98,29 @@ drop.
 
 ## Quick start
 
-1. Install [Python 3.12](https://www.python.org/downloads/) with the `py` launcher.
-2. Download the repository: **Code → Download ZIP**, or
+1. Download the `.zip` from the [latest release](https://github.com/Overmiind/Poe2-lens/releases/latest) and unpack it to any folder you can write to.
+2. Run **`PoE2Overlay.exe`**. It is not signed, so Windows SmartScreen may warn you: choose **More info → Run anyway**.
+3. In the game, turn on **Windowed Fullscreen**, hover an item and press `Alt+D`.
 
-   ```powershell
-   git clone https://github.com/Overmiind/Poe2-lens.git
-   ```
-
-3. Double-click **`run.bat`**. The first start installs everything into `.venv` and downloads icons; after that the overlay just opens.
-4. In the game, turn on **Windowed Fullscreen**, hover an item and press `Alt+D`.
+Keep the `.exe` together with the `_internal` folder: it does not work without it.
 
 The overlay lives in the tray; `F7` opens the settings. Screen reading needs the English OCR language pack of Windows (Settings →
 Time & Language → Language).
 
 <details>
-<summary><b>Build an .exe</b></summary>
+<summary><b>Run from source or build the .exe yourself</b></summary>
+
+Install [Python 3.12](https://www.python.org/downloads/) with the `py` launcher, then:
 
 ```powershell
-.venv\Scripts\activate
-python -m tools.build_exe        # dist\PoE2Overlay\PoE2Overlay.exe
+git clone https://github.com/Overmiind/Poe2-lens.git
+cd Poe2-lens
+.\run.bat                         # installs everything into .venv on the first start
+.venv\Scripts\python -m tools.build_exe        # dist\PoE2Overlay\PoE2Overlay.exe
 ```
 
-Every [CI run](https://github.com/Overmiind/Poe2-lens/actions) also keeps a build as an artifact. The `.exe` is not signed, so Windows
-SmartScreen warns about it on the first start.
+Releases are built by [GitHub Actions](https://github.com/Overmiind/Poe2-lens/actions) from this source code: the tests run first, then the
+packed program is started to check that it works.
 
 </details>
 

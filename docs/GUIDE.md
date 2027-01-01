@@ -19,7 +19,10 @@
 
 ## Installing and running
 
-The easiest way is to double-click **`run.bat`**. The first run creates `.venv`, installs the requirements and downloads the currency
+**Without Python:** download the `.zip` from the [latest release](https://github.com/Overmiind/Poe2-lens/releases/latest), unpack it and run `PoE2Overlay.exe`.
+Settings and the log are stored next to the `.exe`.
+
+**From source:** double-click **`run.bat`**. The first run creates `.venv`, installs the requirements and downloads the currency
 icons; after that it simply starts the overlay without a console. `run_debug.bat` does the same with a console and red ROI frames.
 
 By hand:
@@ -38,12 +41,14 @@ Run the game in **Windowed Fullscreen**: overlays are not visible above DirectX 
 Windows 11 hides the tray icon under the `^` arrow next to the clock; you can drag it onto the taskbar. If the overlay is already
 running, starting it again offers to close the previous copy.
 
-The `.exe` built by GitHub Actions is not signed. On the first start Windows SmartScreen shows "Windows protected your PC": choose
+The `.exe` is not signed. On the first start Windows SmartScreen shows "Windows protected your PC": choose
 "More info", then "Run anyway".
 
 ## Hotkeys
 
 Hotkeys work only while the game is focused. All of them can be changed in the settings (F7).
+
+<img src="images/settings.png" alt="Settings window" width="600">
 
 | Hotkey | Feature |
 |---|---|
@@ -183,6 +188,8 @@ area. Buttons invite, trade, kick, whisper and travel to the seller's hideout; r
 
 **Alt+P** turns on a panel over the game and session recording. A click on the panel opens the report: how many frame drops there were
 and why, charts with a shared time axis and a list by minute. The wheel zooms, dragging pans, a double click shows the whole session.
+
+<img src="images/perf_panel.png" alt="Performance panel over the game" width="360">
 
 | Recorded twice a second | Source |
 |---|---|
