@@ -29,7 +29,11 @@ jobs:
         continue-on-error: true
         run: python -m pytest -q tests/test_modules_ocr.py
       - name: Build exe
-        run: python -m tools.build_exe
+        run: |
+          python -m tools.build_exe
+          # modules the packer did not find and the overlay uses
+          Select-String "win32|winrt|winocr|onnx|dxcam|mss|comtypes" build/PoE2Overlay/warn-PoE2Overlay.txt | ForEach-Object Line
+          exit $LASTEXITCODE
       - name: Pack
         run: |
           $name = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { "dev" }
@@ -49,7 +53,7 @@ jobs:
             Start-Sleep 1
             if ($app.HasExited -or (Test-Log "Overlay running")) { break }
           }
-          Start-Sleep 5
+          Start-Sleep 15                    # background loading: OCR engines, price windows
           if (Test-Path $log) { Get-Content $log } else { "no log" }
           if ($app.HasExited) { throw "the program closed with code $($app.ExitCode)" }
           Stop-Process $app

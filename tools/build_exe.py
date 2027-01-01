@@ -22,6 +22,7 @@ if __name__ == "__main__":
         "--collect-all", "rapidocr_onnxruntime",
         "--collect-submodules", "winrt",
         "--collect-binaries", "dxcam",
+        "--hidden-import", "win32timezone",   # pywin32 imports it from C code when it returns a time
         "--exclude-module", "tkinter",
         "--exclude-module", "matplotlib",
         "--optimize", "2",
